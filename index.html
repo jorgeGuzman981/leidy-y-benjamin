@@ -67,6 +67,8 @@ function ph(nombre){
 }
 </script>
 
+<link rel="preload" as="image" href="fondos/monio.png" fetchpriority="high">
+<link rel="preload" as="image" href="fondos/taupe-flores.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:ital,wght@0,400;0,500;0,700;1,400&family=Mrs+Saint+Delafield&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
@@ -628,16 +630,23 @@ function ph(nombre){
 
   /* moño */
   .monio{
-    position:absolute; left:50%; top:50%; z-index:5;
-    width:clamp(230px,70vw,340px);
-    transform:translate(-50%,-38.5%);
+    /* posición calculada con el ancho fijo (no depende de que la imagen ya haya cargado):
+       el nudo está al 50% de ancho y 38.5% de alto de la imagen cuadrada */
+    --mw:clamp(230px,70vw,340px);
+    position:absolute; z-index:5;
+    width:var(--mw); height:var(--mw);
+    left:calc(50% - var(--mw) / 2);
+    top:calc(50% - var(--mw) * .385);
+    opacity:0;
     filter:drop-shadow(0 6px 10px rgba(40,30,20,.35));
     transition:transform .7s cubic-bezier(.5,0,.3,1), opacity .6s ease;
     animation:monio-late 2.6s ease-in-out infinite;
   }
+  .monio{ transform-origin:50% 38.5%; }
+  .monio.listo{ opacity:1; }
   @keyframes monio-late{
-    0%,100%{ transform:translate(-50%,-38.5%) scale(1); }
-    50%    { transform:translate(-50%,-38.5%) scale(1.04); }
+    0%,100%{ transform:scale(1); }
+    50%    { transform:scale(1.04); }
   }
 
   .sobre-texto{
@@ -663,7 +672,7 @@ function ph(nombre){
 
   /* ---- secuencia: 1) se desata el moño  2) se abre el sobre ---- */
   .sobre-intro.desatar{ cursor:default; }
-  .sobre-intro.desatar .monio{ animation:none; opacity:0; transform:translate(-50%,-38.5%) scale(1.35) rotate(-8deg); }
+  .sobre-intro.desatar .monio{ animation:none; opacity:0; transform:scale(1.35) rotate(-8deg); }
   .sobre-intro.desatar .sobre-texto{ opacity:0; }
   .sobre-intro.desatar .cinta-arriba{ transform:translate(-50%,-105%); opacity:.4; transition-delay:.25s; }
   .sobre-intro.desatar .cinta-abajo { transform:translate(-50%,105%);  opacity:.4; transition-delay:.25s; }
@@ -827,7 +836,7 @@ function ph(nombre){
   <div class="cinta cinta-arriba"></div>
   <div class="cinta cinta-abajo"></div>
 
-  <img class="monio" src="fondos/monio.png" alt="" aria-hidden="true">
+  <img class="monio" src="fondos/monio.png" width="350" height="350" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
 
   <div class="sobre-texto">
     <p class="script" id="sobre-nombres">Leidy y Benjamín</p>
@@ -1141,6 +1150,10 @@ function ph(nombre){
   /* ---- sobre de entrada: 1) se desata el moño  2) se abren las solapas ---- */
   (function(){
     const intro = document.getElementById('sobre-intro');
+    const monio = intro.querySelector('.monio');
+    const monioListo = () => monio.classList.add('listo');
+    if (monio.complete) monioListo();
+    else { monio.addEventListener('load', monioListo); monio.addEventListener('error', monioListo); }
 
     /* puntas de las solapas redondeadas: recorte con curvas según el tamaño de pantalla */
     function puntasRedondeadas(){
