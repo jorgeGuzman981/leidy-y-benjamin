@@ -99,6 +99,9 @@ function ph(nombre){
     overflow-x:hidden;
   }
   img{ max-width:100%; display:block; }
+  /* reparte el texto parejo entre renglones: sin palabras sueltas al final */
+  h1, h2, h3, .script, .display{ text-wrap:balance; }
+  p, dd{ text-wrap:pretty; }
   section{ position:relative; overflow:hidden; }
 
   /* ================= papel arrugado ================= */
@@ -206,7 +209,8 @@ function ph(nombre){
 
   .nombre-grande{
     font-family:var(--script);
-    font-size:clamp(4rem, 13vw, 8.5rem);
+    font-size:clamp(2.6rem, 12.5vw, 8.5rem);
+    white-space:nowrap;
     color:#4c463c;
   }
 
@@ -538,7 +542,8 @@ function ph(nombre){
     width:100%; margin:0; text-align:left;
   }
   .datos-banco dt{ font-family:var(--display); font-size:.88rem; letter-spacing:.06em; }
-  .datos-banco dd{ margin:0; font-size:1.05rem; font-weight:500; overflow-wrap:anywhere; }
+  .datos-banco dd{ margin:0; font-size:1.05rem; font-weight:500; overflow-wrap:break-word; }
+  .datos-banco dd.grande{ white-space:nowrap; }   /* números de cuenta/alias nunca se parten */
   .datos-banco dd.grande{ font-size:1.2rem; font-weight:700; letter-spacing:.03em; }
   .datos-banco .vacio{ grid-column:3; }
   .copiar{
@@ -549,6 +554,17 @@ function ph(nombre){
     transition:background .2s ease, color .2s ease;
   }
   .copiar:hover, .copiar.ok{ background:#3f3a33; color:var(--beige-cl); }
+  /* pantallas chicas: etiqueta arriba, dato + botón copiar abajo */
+  @media (max-width:520px){
+    .tarjeta-banco{ padding:1.3rem 1.2rem; }
+    .datos-banco{ grid-template-columns:1fr auto; column-gap:.8rem; row-gap:0; }
+    .datos-banco dt{ grid-column:1 / -1; font-size:.72rem; letter-spacing:.14em; opacity:.8; margin-top:.9rem; }
+    .datos-banco dt:first-child{ margin-top:0; }
+    .datos-banco dd{ grid-column:1; align-self:center; }
+    .datos-banco dd:has(+ .vacio){ grid-column:1 / -1; }   /* sin botón: usa todo el ancho */
+    .datos-banco .vacio{ display:none; }
+    .datos-banco .copiar{ grid-column:2; min-width:0; padding:.45rem .9rem; min-height:36px; }
+  }
 
   /* ================= sobre de entrada (pantalla completa) ================= */
   .sobre-intro{ display:none; }
