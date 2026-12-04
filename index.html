@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Vista previa al compartir (WhatsApp, Facebook, etc.).
+     WhatsApp NO ejecuta JavaScript: estos textos se editan acá a mano.
+     og:image y og:url necesitan la dirección completa donde se publique la página. -->
+<meta name="description" content="Te invitamos a nuestra boda el sábado 6 de febrero de 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leidy y Benjamín ¡Nos casamos!">
+<meta property="og:description" content="Te invitamos a nuestra boda el sábado 6 de febrero de 2027. Mirá los detalles y confirmá tu asistencia.">
+<!-- fotos/preview.jpg = captura del sobre (1200x630, el tamaño que WhatsApp muestra grande) -->
+<meta property="og:image" content="https://jorgeguzman981.github.io/leidy-y-benjamin/fotos/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sobre de la invitación con moño de satén: Leidy y Benjamín">
+<meta property="og:url" content="https://jorgeguzman981.github.io/leidy-y-benjamin/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Leidy y Benjamín — ¡Nos Casamos!</title>
+
+<!-- ============================================================
+     DATOS DE LA BODA — editá SOLO esta parte
+     ============================================================ -->
+<script>
+const BODA = {
+  nombres: "Leidy y Benjamín",                        // nombres de la pareja
+  fechaEvento: "2027-02-06T19:00:00-03:00",        // fecha y hora exacta (cuenta regresiva + medallón)
+
+  ceremonia: {
+    lugar: "Parroquia Nuestra Señora de los Milagros Caacupemí",
+    hora: "19:00 HS",
+    mapa: "https://share.google/3BKeib5kYSDoUN8Ys"  // link de Google Maps
+  },
+  recepcion: {                                     // FALTA: lugar, hora y link reales
+    lugar: "Quinta El Terreno",
+    hora: "12:30 HS",
+    mapa: "https://www.google.com/maps"            // link de Google Maps
+  },
+
+  formularioRSVP: "https://forms.google.com",      // FALTA: link del Google Form
+  fechaLimiteRSVP: "",               // hasta cuándo confirmar (dejá "" para no mostrarlo)
+
+  regalos: {
+    cuenta: "0-6422619",
+    banco: "Familiar",
+    nombre: "Leidy Sánchez",
+    alias: "6151812"
+  },
+
+  // guardá la canción como musica/cancion.mp3 (o cambiá la ruta acá)
+  musica: "musica/cancion.mp3"
+};
+
+/* con JS activo se muestra el sobre de entrada */
+document.documentElement.classList.add('js');
+
+/* placeholder gris para fotos que faltan (definido acá para que exista antes de que carguen las imágenes) */
+function ph(nombre){
+  return 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+    '<rect width="100%" height="100%" fill="#e6dfd2"/>' +
+    '<text x="50%" y="48%" text-anchor="middle" font-family="Georgia" font-size="26" fill="#6d675d">Guardá tu foto como:</text>' +
+    '<text x="50%" y="56%" text-anchor="middle" font-family="Georgia" font-size="26" fill="#6d675d">' + nombre + '</text></svg>');
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:ital,wght@0,400;0,500;0,700;1,400&family=Mrs+Saint+Delafield&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --papel:      #f2efe9;
+    --papel-osc:  #eae5db;
+    --carbon:     #3a3733;   /* secciones oscuras */
+    --carbon-cl:  #4a4641;
+    --beige:      #d3b596;   /* botón óvalo / marcos */
+    --beige-cl:   #e3cdb2;
+    --tinta:      #35322c;
+    --tinta-suave:#6d675d;
+    --blanco:     #fdfcf9;
+
+    --serif:   'Frank Ruhl Libre', Georgia, serif;
+    --script:  'Mrs Saint Delafield', cursive;
+    --display: 'Cinzel', 'Frank Ruhl Libre', serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--serif);
+    color:var(--tinta);
+    background:var(--papel);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  section{ position:relative; overflow:hidden; }
+
+  /* ================= papel arrugado ================= */
+  .papel{
+    position:relative;
+    background-color:var(--papel);
+    background-image:url('fondos/papel.jpg');   /* papel arrugado real del ejemplo */
+    background-size:1000px auto;
+    background-repeat:repeat;
+  }
+  .papel > *{ position:relative; z-index:1; }
+  /* bloques con flores reales del ejemplo */
+  .bg-flores{ background-size:cover; background-position:center; background-repeat:no-repeat; }
+
+  /* secciones carbón (con leve textura también) */
+  .oscuro{
+    position:relative;
+    background-color:var(--carbon);
+    color:var(--blanco);
+  }
+  .oscuro::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.013' numOctaves='5' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='1.8'%3E%3CfeDistantLight azimuth='60' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    opacity:.10;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+  .oscuro > *{ position:relative; z-index:1; }
+
+  /* ================= gardenias decorativas ================= */
+  .flor{ position:absolute; pointer-events:none; z-index:0; }
+  .flor svg{ width:100%; height:100%; }
+  .flor--marca{ opacity:.5; }              /* marca de agua sutil */
+  @media (max-width:640px){ .flor{ transform:scale(.7); } }
+
+  /* ================= tipografía ================= */
+  .script{
+    font-family:var(--script);
+    font-weight:400;
+    line-height:1.2;
+  }
+  .display{
+    font-family:var(--display);
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-weight:400;
+  }
+
+  .centro{ max-width:860px; margin:0 auto; padding:0 1.4rem; text-align:center; }
+
+  /* ================= header nav ================= */
+  header{
+    padding:.9rem 1.4rem;
+    text-align:center;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    background:var(--papel);
+    border-bottom:1px solid rgba(0,0,0,.05);
+    position:relative; z-index:2;
+  }
+
+  /* ================= portada ================= */
+  .portada{ padding:4.5rem 1rem 3.5rem; text-align:center; }
+  /* alianzas: dos copias de fondos/argolla.png. La B queda encima de la A y una
+     copia recortada de la A tapa solo el cruce de arriba => quedan entrelazadas */
+  .anillos{ position:relative; width:190px; aspect-ratio:5/3; margin:0 auto 1rem; }
+  .argolla{
+    position:absolute; top:0; width:60%; height:auto;
+    filter:drop-shadow(0 3px 4px rgba(80,55,10,.28));
+    opacity:0;
+  }
+  .argolla-a{ left:0; }
+  .argolla-b{ left:40%; }
+  .argolla-cruce{ left:0; clip-path:inset(0 0 60% 66%); }
+  .destello{
+    position:absolute; width:30px; height:30px;
+    left:calc(50% - 15px); top:calc(21% - 15px);
+    transform-origin:center; opacity:0;
+  }
+
+  /* ---- animación de entrada ---- */
+  .animar .argolla-a{ animation:aparecer .9s ease-out forwards, entrar-izq 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+  .animar .argolla-b{ animation:aparecer .9s ease-out .15s forwards, entrar-der 1.6s cubic-bezier(.2,.7,.2,1) .15s forwards; }
+  .animar .argolla-cruce{ animation:aparecer .35s ease-out 1.6s forwards; }
+  .animar .destello{ animation:destellar 1.1s ease-out 1.75s, destellar 1.1s ease-out 6s infinite; }
+
+  /* respaldo: si la animación no corre, a los 4 s quedan visibles igual */
+  .fin .argolla{ animation:none; opacity:1; transform:none; }
+
+  @keyframes entrar-izq{ from{ transform:translateX(-28px) } to{ transform:none } }
+  @keyframes entrar-der{ from{ transform:translateX(28px) } to{ transform:none } }
+  @keyframes aparecer{ to{ opacity:1 } }
+  @keyframes destellar{
+    0%  { opacity:0; transform:scale(.2) rotate(0deg) }
+    40% { opacity:1; transform:scale(1.1) rotate(45deg) }
+    100%{ opacity:0; transform:scale(.3) rotate(90deg) }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .argolla{ opacity:1; animation:none !important; transform:none; }
+    .destello{ display:none; }
+  }
+
+  .nombre-grande{
+    font-family:var(--script);
+    font-size:clamp(4rem, 13vw, 8.5rem);
+    color:#4c463c;
+  }
+
+  .foto-hero{ padding:0 clamp(.6rem,2vw,1.6rem) 2.5rem; }
+  .foto-hero .marco-parallax{
+    max-width:1400px; margin:0 auto;
+    height:min(82vh,760px); overflow:hidden; position:relative;
+  }
+  .foto-hero img{
+    position:absolute; left:0; top:0;
+    width:100%; height:auto; min-height:135%;
+    object-fit:cover; object-position:center top;
+    will-change:transform;
+  }
+
+  .cita{
+    padding:0 1.4rem 3rem;
+    text-align:center;
+    font-style:italic;
+    font-size:clamp(1.02rem, 2.4vw, 1.15rem);
+    max-width:38em; margin:0 auto;
+    color:#5e584f;
+  }
+
+  /* ================= faltan / contador ================= */
+  .faltan{ padding:1rem 1rem 3rem; text-align:center; }
+  .faltan .script{ font-size:clamp(3.2rem,8vw,4.6rem); margin-bottom:1.4rem; }
+  .contador{ display:flex; justify-content:center; gap:clamp(1.4rem,6vw,4rem); flex-wrap:wrap; }
+  .contador b{
+    display:block;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(1.6rem,4vw,2.2rem);
+    line-height:1.15;
+  }
+  .contador span{
+    font-size:.76rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  }
+
+  /* ================= música ================= */
+  .boton-musica{
+    position:fixed; right:clamp(.9rem,3vw,1.6rem); bottom:clamp(.9rem,3vw,1.6rem); z-index:50;
+    width:54px; height:54px; border-radius:50%;
+    display:grid; place-items:center;
+    border:2px solid transparent;
+    background:
+      linear-gradient(var(--papel),var(--papel)) padding-box,
+      linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15) border-box;
+    color:#8a6418;
+    box-shadow:0 4px 14px rgba(60,45,20,.18);
+    cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .boton-musica:hover{ transform:scale(1.07); }
+  .boton-musica:focus-visible{ outline:2px solid #4c463c; outline-offset:3px; }
+  .boton-musica svg{ width:22px; height:22px; }
+  .boton-musica .ic-pausa{ display:none; }
+  /* mientras suena, la nota gira como un disco; en pausa queda quieta */
+  .boton-musica[aria-pressed="true"] .ic-nota{ animation:girar 3.2s linear infinite; }
+  @keyframes girar{ to{ transform:rotate(360deg) } }
+  /* anillo que late mientras suena */
+  .boton-musica[aria-pressed="true"]::after{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid #d4a537; opacity:0;
+    animation:latido 2.4s ease-out infinite;
+  }
+  @keyframes latido{ 0%{ opacity:.7; transform:scale(.9) } 100%{ opacity:0; transform:scale(1.25) } }
+  @media (prefers-reduced-motion: reduce){
+    .boton-musica[aria-pressed="true"]::after{ animation:none; }
+    .boton-musica[aria-pressed="true"] .ic-nota{ animation:none; }
+  }
+
+  /* ================= medallón fecha ================= */
+  .medallon{ padding:2rem 1rem 4.5rem; text-align:center; }
+  .medallon .mes, .medallon .fila, .medallon .anho{ position:relative; z-index:2; }
+  .medallon .mes{
+    font-family:var(--display);
+    letter-spacing:.45em;
+    font-size:clamp(1.6rem,4.5vw,2.4rem);
+    color:#4c463c;
+    margin-bottom:1rem;
+    text-transform:uppercase;
+  }
+  .medallon .fila{
+    display:flex; align-items:center; justify-content:center;
+    gap:clamp(1rem,4vw,2.4rem);
+  }
+  .linea-doble{
+    flex:1; max-width:230px;
+    border-top:1.5px solid #55504a;
+    border-bottom:1.5px solid #55504a;
+    height:9px;
+    position:relative;
+  }
+  .lado{
+    display:flex; flex-direction:column; align-items:center; gap:.4rem; flex:1; max-width:230px;
+  }
+  .lado .script{ font-size:clamp(1.7rem,4vw,2.4rem); color:#4c463c; }
+  .lado .display{ font-size:clamp(1rem,3vw,1.5rem); color:#4c463c; letter-spacing:.2em; }
+  .lado .linea-doble{ width:100%; flex:none; }
+  .circulo-dia{
+    width:clamp(110px,22vw,150px); height:clamp(110px,22vw,150px);
+    border-radius:50%;
+    background:var(--carbon);
+    color:var(--blanco);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display);
+    font-size:clamp(3rem,8vw,4.2rem);
+    flex:none;
+  }
+  .medallon .anho{
+    font-family:var(--display);
+    letter-spacing:.45em;
+    font-size:clamp(1.2rem,3vw,1.6rem);
+    color:#4c463c;
+    margin-top:1.2rem;
+  }
+
+  /* ================= carrusel ================= */
+  .carrusel{ padding:0 clamp(.6rem,2vw,1.6rem) 3.5rem; }
+  .carrusel-marco{
+    position:relative; max-width:1400px; margin:0 auto;
+    height:min(80vh,720px); overflow:hidden;
+  }
+  .carrusel-marco img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transition:opacity .9s ease;
+  }
+  .carrusel-marco img.activa{ opacity:1; }
+  .puntos{ display:flex; justify-content:center; gap:.55rem; margin-top:1rem; }
+  .puntos button{
+    width:7px; height:7px; border-radius:50%;
+    border:none; background:#b9b2a6; cursor:pointer; padding:0;
+  }
+  .puntos button.activa{ background:#55504a; }
+
+  /* ================= banda nos casamos ================= */
+  .banda{ padding:3.2rem 1.4rem; text-align:center; }
+  .banda .script{ font-size:clamp(3rem,8vw,4.8rem); }
+  .banda p{ margin:1rem auto 0; max-width:34em; font-size:clamp(1.05rem,2.6vw,1.2rem); color:#e8e3da; }
+
+  /* ================= historia ================= */
+  .historia{ padding:4rem 0 0; }
+  .historia .encabezado{
+    max-width:1400px; margin:0 auto 2rem;
+    padding:0 clamp(1rem,3vw,2rem);
+    text-align:center;
+  }
+  .historia .encabezado .script{ font-size:clamp(3.2rem,8vw,5rem); }
+  .foto-ancha{ padding:0 clamp(.6rem,2vw,1.6rem); }
+  .foto-ancha img{
+    width:100%; max-width:1400px; margin:0 auto;
+    height:min(84vh,780px); object-fit:cover;
+  }
+  .poema-bloque{
+    max-width:1400px; margin:0 auto;
+    padding:3rem clamp(1rem,3vw,2rem) 2.5rem;
+    text-align:center;
+  }
+  .poema-bloque .script{ font-size:clamp(2.6rem,6vw,3.6rem); margin-bottom:1.2rem; }
+  .poema{ font-size:clamp(1.05rem,2.6vw,1.2rem); line-height:1.8; color:#5e584f; max-width:34em; margin:0 auto; }
+  .poema p{ margin-bottom:1.2rem; }
+
+  .tres-fotos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1.1rem;
+    max-width:1400px;
+    margin:0 auto;
+    padding:0 clamp(.6rem,2vw,1.6rem) 4rem;
+  }
+  .tres-fotos img{ width:100%; aspect-ratio:10/9; object-fit:cover; }
+
+  /* ================= lugares (oscuro) ================= */
+  .lugares{ padding:4.5rem 1.4rem; text-align:center; }
+  .lugar-bloque{ max-width:560px; margin:0 auto; }
+  .lugar-bloque + .lugar-bloque{ margin-top:4.5rem; }
+  .icono-circulo{
+    width:120px; height:120px; margin:0 auto 1rem;
+    border:1.5px solid rgba(255,255,255,.85); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icono-circulo svg{ width:64px; height:64px; }
+  .icono-suelto{ width:110px; margin:0 auto .6rem; }
+  .lugar-bloque .script{ font-size:clamp(3rem,8vw,4.4rem); }
+  .lugar-bloque .hora{
+    font-family:var(--display);
+    font-size:clamp(1.5rem,4vw,2rem);
+    letter-spacing:.18em;
+    margin:.6rem 0 1.2rem;
+  }
+  .lugar-bloque .sitio{
+    font-family:var(--display);
+    font-size:clamp(.98rem,2.4vw,1.1rem);
+    letter-spacing:.18em;
+    margin-bottom:1.8rem;
+  }
+  .boton-circulo{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:92px; height:92px; border-radius:50%;
+    background:var(--blanco);
+    color:#3f3a33;
+    text-decoration:none;
+    font-family:var(--display);
+    font-size:.82rem; font-weight:500; letter-spacing:.14em;
+    line-height:1.5;
+    transition:transform .25s ease;
+  }
+  .boton-circulo:hover{ transform:scale(1.07); }
+
+  /* ================= código de vestimenta ================= */
+  .vestimenta{ padding:4.5rem 1.4rem; text-align:center; }
+  .icono-negro{
+    width:96px; height:96px; margin:0 auto 1.6rem;
+    background:#111; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icono-negro svg{ width:52px; height:52px; }
+  .vestimenta .script{ font-size:clamp(3.2rem,9vw,5.4rem); color:#4c463c; }
+  .vestimenta .semi{
+    font-family:var(--display);
+    font-size:clamp(1.6rem,5vw,2.5rem);
+    letter-spacing:.4em;
+    color:#55504a;
+    margin:.8rem 0 2.4rem;
+  }
+  .inspiracion{
+    display:flex; align-items:center; justify-content:center;
+    gap:clamp(1rem,4vw,2.6rem);
+    flex-wrap:wrap;
+  }
+  .marco-beige{
+    background:var(--beige-cl);
+    padding:10px;
+    width:min(300px,82vw);
+    box-shadow:0 3px 14px rgba(58,53,46,.12);
+  }
+  .marco-beige img{ width:100%; aspect-ratio:2/3; object-fit:cover; }
+  .inspiracion-centro{ display:flex; flex-direction:column; gap:.9rem; align-items:center; }
+  .inspiracion-centro .display{ font-size:.95rem; color:#55504a; }
+  .no-blanco{
+    display:flex; align-items:center; gap:.5rem;
+    font-family:var(--display); letter-spacing:.25em; font-size:.85rem; color:#55504a;
+  }
+  .no-blanco b{ font-size:1.1rem; font-weight:400; }
+
+  /* ================= no niños ================= */
+  .no-ninos{ padding:3.5rem 1.4rem 2rem; text-align:center; }
+  .no-ninos .script{ font-size:clamp(3.2rem,9vw,5rem); color:#4c463c; }
+  .no-ninos p{
+    margin-top:1.4rem;
+    font-size:clamp(1.05rem,2.6vw,1.25rem);
+    max-width:480px; margin-left:auto; margin-right:auto;
+  }
+
+  /* divisor wedding day */
+  .wedding-day{
+    display:flex; align-items:center; justify-content:center; gap:.8rem;
+    padding:2.4rem 1rem;
+  }
+  .wedding-day .script{ font-size:1.7rem; color:#4c463c; white-space:nowrap; }
+  .wedding-day svg{ width:min(120px,26vw); height:18px; }
+
+  /* ================= confirmación ================= */
+  .confirmacion{ padding:2rem 1.4rem 1rem; text-align:center; }
+  .confirmacion .script{ font-size:clamp(3.2rem,9vw,5.2rem); color:#4c463c; }
+  .confirmacion p{
+    margin:1.4rem auto 0;
+    font-size:clamp(1.05rem,2.6vw,1.25rem);
+    max-width:440px;
+  }
+  .boton-ovalo{
+    display:inline-flex; align-items:center; justify-content:center;
+    margin-top:2rem;
+    width:210px; height:110px;
+    border-radius:50%;
+    background:var(--beige);
+    color:#3f3a33;
+    text-decoration:none;
+    font-family:var(--display);
+    font-size:.95rem; letter-spacing:.2em;
+    line-height:1.6;
+    text-align:center;
+    transition:transform .25s ease;
+  }
+  .boton-ovalo:hover{ transform:scale(1.06); }
+  .boton-ovalo:focus-visible, .boton-linea:focus-visible, .copiar:focus-visible{ outline:2px solid #4c463c; outline-offset:4px; }
+  .confirmacion .limite{ margin-top:.6rem; font-style:italic; color:#5e584f; }
+
+  /* acceso rápido a confirmar, debajo del contador */
+  .boton-linea{
+    display:inline-block; margin-top:2.4rem;
+    padding:.85rem 1.8rem;
+    border:1px solid #4c463c; border-radius:999px;
+    color:#4c463c; text-decoration:none;
+    font-family:var(--display); font-size:.95rem; letter-spacing:.12em;
+    transition:background .2s ease, color .2s ease;
+  }
+  .boton-linea:hover{ background:#4c463c; color:var(--blanco); }
+  .faltan .limite-top{ margin-top:.8rem; font-size:1rem; font-style:italic; color:#5e584f; }
+
+  /* ================= regalos ================= */
+  .regalos{ padding:1.5rem 1.4rem 5rem; text-align:center; }
+  .regalos .script{ font-size:clamp(3.4rem,10vw,5.6rem); color:#4c463c; }
+  .regalos > .centro > p{
+    margin:1.2rem auto 2rem;
+    font-size:clamp(1.05rem,2.6vw,1.2rem);
+    max-width:30em;
+    color:#5e584f;
+  }
+  .tarjeta-banco{
+    display:flex; align-items:center; justify-content:center;
+    gap:clamp(1.2rem,5vw,3rem);
+    flex-wrap:wrap;
+    background:var(--beige);
+    border-radius:14px;
+    max-width:540px;
+    margin:0 auto;
+    padding:1.4rem 2rem;
+    color:#3f3a33;
+  }
+  .datos-banco{
+    display:grid; grid-template-columns:auto 1fr auto;
+    align-items:center; column-gap:1rem; row-gap:.55rem;
+    width:100%; margin:0; text-align:left;
+  }
+  .datos-banco dt{ font-family:var(--display); font-size:.88rem; letter-spacing:.06em; }
+  .datos-banco dd{ margin:0; font-size:1.05rem; font-weight:500; overflow-wrap:anywhere; }
+  .datos-banco dd.grande{ font-size:1.2rem; font-weight:700; letter-spacing:.03em; }
+  .datos-banco .vacio{ grid-column:3; }
+  .copiar{
+    font:inherit; font-family:var(--display); font-size:.84rem; letter-spacing:.08em;
+    padding:.55rem 1rem; min-height:40px; border-radius:999px;
+    border:1px solid #3f3a33; background:transparent; color:#3f3a33;
+    cursor:pointer; min-width:84px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .copiar:hover, .copiar.ok{ background:#3f3a33; color:var(--beige-cl); }
+
+  /* ================= sobre de entrada (pantalla completa) ================= */
+  .sobre-intro{ display:none; }
+  html.js .sobre-intro{
+    display:block;
+    position:fixed; inset:0; z-index:100;
+    perspective:1100px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html.js body.con-sobre{ overflow:hidden; }
+
+  /* cada solapa: envoltorio que gira (con sombra) + cara recortada en triángulo */
+  .solapa{
+    position:absolute; inset:0;
+    filter:drop-shadow(0 0 10px rgba(40,30,20,.35));
+    transition:transform 1.1s cubic-bezier(.55,.05,.25,1), opacity .5s ease .6s;
+    will-change:transform;
+  }
+  .solapa-cara{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(var(--luz,rgba(0,0,0,0)), var(--luz,rgba(0,0,0,0))),
+      url('fondos/taupe-flores.jpg') center/cover;
+  }
+  .solapa-cara .flor{ opacity:.95; }
+  .solapa-izq   { z-index:1; transform-origin:left center; filter:drop-shadow(3px 0 8px rgba(40,30,20,.35)); }
+  .solapa-der   { z-index:1; transform-origin:right center; filter:drop-shadow(-3px 0 8px rgba(40,30,20,.35)); }
+  .solapa-abajo { z-index:2; transform-origin:center bottom; filter:drop-shadow(0 -4px 10px rgba(40,30,20,.4)); }
+  .solapa-arriba{ z-index:3; transform-origin:center top; filter:drop-shadow(0 6px 14px rgba(40,30,20,.5)); }
+  .solapa-izq   .solapa-cara{ clip-path:polygon(0 0, 54% 50%, 0 100%); --luz:rgba(255,255,255,.06); }
+  .solapa-der   .solapa-cara{ clip-path:polygon(100% 0, 46% 50%, 100% 100%); --luz:rgba(0,0,0,.05); }
+  .solapa-abajo .solapa-cara{ clip-path:polygon(0 100%, 50% 45%, 100% 100%); --luz:rgba(0,0,0,.09); }
+  .solapa-arriba .solapa-cara{ clip-path:polygon(0 0, 100% 0, 50% 57%); --luz:rgba(255,255,255,.1); }
+
+  /* cinta satinada vertical, partida en dos mitades */
+  .cinta{
+    position:absolute; left:50%; width:clamp(40px,12vw,60px); z-index:4;
+    transform:translateX(-50%);
+    filter:drop-shadow(0 2px 2px rgba(40,30,20,.28)) drop-shadow(0 0 10px rgba(40,30,20,.16));
+    transition:transform .8s cubic-bezier(.6,0,.3,1), opacity .8s ease;
+    --v:clamp(20px,6vw,28px);   /* profundidad del corte en V */
+  }
+  .cinta::before{
+    content:""; position:absolute; inset:0;
+    /* cinta plana de satén: color parejo, bordes finos, brillo diagonal y hilos */
+    background:
+      linear-gradient(90deg, rgba(165,138,130,.5) 0, rgba(165,138,130,0) 2px, rgba(165,138,130,0) calc(100% - 2px), rgba(165,138,130,.5) 100%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(160deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 60%),
+      linear-gradient(90deg,#e2d6d1,#efe7e2 35%,#f4eeea 55%,#e6dbd6);
+    background-size:100% 100%, 100% 100%, 100% 60vh, 100% 100%;
+  }
+  /* dos mitades: se cortan bajo el nudo. Las puntas en V están en los extremos
+     del centro (tapadas por el moño) y se ven cuando una sube y la otra baja.
+     Se superponen --v para que cerrada no quede hueco. */
+  .cinta-arriba{ top:0; height:calc(50% + var(--v)); }
+  .cinta-arriba::before{ clip-path:polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--v)), 0 100%); }
+  .cinta-abajo{ bottom:0; height:calc(50% + var(--v)); }
+  .cinta-abajo::before{ clip-path:polygon(0 0, 50% var(--v), 100% 0, 100% 100%, 0 100%); }
+
+  /* moño */
+  .monio{
+    position:absolute; left:50%; top:50%; z-index:5;
+    width:clamp(230px,70vw,340px);
+    transform:translate(-50%,-38.5%);
+    filter:drop-shadow(0 6px 10px rgba(40,30,20,.35));
+    transition:transform .7s cubic-bezier(.5,0,.3,1), opacity .6s ease;
+    animation:monio-late 2.6s ease-in-out infinite;
+  }
+  @keyframes monio-late{
+    0%,100%{ transform:translate(-50%,-38.5%) scale(1); }
+    50%    { transform:translate(-50%,-38.5%) scale(1.04); }
+  }
+
+  .sobre-texto{
+    position:absolute; left:0; right:0; bottom:clamp(2.2rem,8vh,4.5rem); z-index:5;
+    text-align:center; color:#fdfcf9;
+    text-shadow:0 1px 8px rgba(40,30,20,.45);
+    transition:opacity .5s ease;
+    pointer-events:none;
+  }
+  .sobre-texto .script{ font-size:clamp(2.6rem,10vw,3.8rem); }
+  .boton-abrir{
+    display:inline-block; margin-top:1rem;
+    padding:.8rem 1.9rem .75rem;
+    border-radius:999px;
+    background:linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15);
+    color:#3d2a08; text-shadow:0 1px 0 rgba(255,240,190,.45);
+    font-family:var(--display); font-size:.78rem; letter-spacing:.28em; text-transform:uppercase;
+    box-shadow:0 4px 14px rgba(60,40,10,.35), inset 0 1px 0 rgba(255,255,255,.45);
+    animation:abrir-late 2.6s ease-in-out infinite;
+  }
+  @keyframes abrir-late{ 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.05) } }
+  @media (prefers-reduced-motion: reduce){ .boton-abrir{ animation:none; } }
+
+  /* ---- secuencia: 1) se desata el moño  2) se abre el sobre ---- */
+  .sobre-intro.desatar{ cursor:default; }
+  .sobre-intro.desatar .monio{ animation:none; opacity:0; transform:translate(-50%,-38.5%) scale(1.35) rotate(-8deg); }
+  .sobre-intro.desatar .sobre-texto{ opacity:0; }
+  .sobre-intro.desatar .cinta-arriba{ transform:translate(-50%,-105%); opacity:.4; transition-delay:.25s; }
+  .sobre-intro.desatar .cinta-abajo { transform:translate(-50%,105%);  opacity:.4; transition-delay:.25s; }
+
+  .sobre-intro.abrir .solapa-arriba{ transform:rotateX(-175deg); opacity:0; }
+  .sobre-intro.abrir .solapa-izq   { transform:rotateY(175deg);  opacity:0; transition-delay:.3s, .9s; }
+  .sobre-intro.abrir .solapa-der   { transform:rotateY(-175deg); opacity:0; transition-delay:.3s, .9s; }
+  .sobre-intro.abrir .solapa-abajo { transform:rotateX(175deg);  opacity:0; transition-delay:.55s, 1.15s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .monio{ animation:none; }
+    .solapa, .cinta, .monio{ transition-duration:.01s; transition-delay:0s !important; }
+    html.js .sobre-intro{ transition:opacity .6s ease; }
+    .sobre-intro.abrir{ opacity:0; }
+  }
+  footer{
+    padding:2rem 1rem;
+    text-align:center;
+    font-size:.7rem;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== definiciones SVG reutilizables ====== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- gardenia -->
+    <radialGradient id="petalo" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#fbf7ee"/>
+      <stop offset="70%" stop-color="#f1e9d8"/>
+      <stop offset="100%" stop-color="#ddd0b8"/>
+    </radialGradient>
+    <g id="gardenia">
+      <g stroke="#d8cbb2" stroke-width=".6">
+        <!-- capa externa -->
+        <g fill="url(#petalo)">
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(0 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(51 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(103 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(154 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(206 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(257 100 100)"/>
+          <path d="M100 12 C126 22 136 48 124 72 C112 88 88 88 76 72 C64 48 74 22 100 12Z" transform="rotate(309 100 100)"/>
+        </g>
+        <!-- capa media -->
+        <g fill="url(#petalo)">
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(26 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(77 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(129 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(180 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(231 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(283 100 100)"/>
+          <path d="M100 38 C118 46 124 64 116 80 C108 91 92 91 84 80 C76 64 82 46 100 38Z" transform="rotate(334 100 100)"/>
+        </g>
+        <!-- capa interna -->
+        <g fill="#f7f1e2">
+          <path d="M100 60 C112 66 116 78 110 88 C105 95 95 95 90 88 C84 78 88 66 100 60Z" transform="rotate(0 100 100)"/>
+          <path d="M100 60 C112 66 116 78 110 88 C105 95 95 95 90 88 C84 78 88 66 100 60Z" transform="rotate(72 100 100)"/>
+          <path d="M100 60 C112 66 116 78 110 88 C105 95 95 95 90 88 C84 78 88 66 100 60Z" transform="rotate(144 100 100)"/>
+          <path d="M100 60 C112 66 116 78 110 88 C105 95 95 95 90 88 C84 78 88 66 100 60Z" transform="rotate(216 100 100)"/>
+          <path d="M100 60 C112 66 116 78 110 88 C105 95 95 95 90 88 C84 78 88 66 100 60Z" transform="rotate(288 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="9" fill="#e9dec6"/>
+        <circle cx="100" cy="100" r="4" fill="#d9c9a8"/>
+      </g>
+    </g>
+
+    <!-- anillos de oro -->
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#f6e27a"/>
+      <stop offset="35%" stop-color="#d4a537"/>
+      <stop offset="60%" stop-color="#b17d1e"/>
+      <stop offset="80%" stop-color="#e9c96a"/>
+      <stop offset="100%" stop-color="#9c6d15"/>
+    </linearGradient>
+    <g id="anillos">
+      <g fill="none" stroke-width="10">
+        <circle cx="62" cy="62" r="42" stroke="url(#oro)"/>
+        <circle cx="118" cy="62" r="42" stroke="url(#oro)"/>
+        <!-- arco del primer anillo que pasa por encima en el cruce superior -->
+        <path d="M 86 30 A 42 42 0 0 1 102 51" stroke="#e9c96a"/>
+        <path d="M 86 30 A 42 42 0 0 1 102 51" stroke="url(#oro)" stroke-opacity=".85"/>
+      </g>
+    </g>
+
+    <!-- iglesia (línea) -->
+    <g id="iglesia" fill="none" stroke="#fdfcf9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 12 v14 M43 20 h14"/>
+      <path d="M50 26 l-16 16 v46 h32 V42 Z"/>
+      <path d="M18 88 V60 l16 -10 M82 88 V60 l-16 -10"/>
+      <path d="M10 88 h80"/>
+      <path d="M44 88 v-16 a6 6 0 0 1 12 0 v16"/>
+      <circle cx="50" cy="50" r="6"/>
+    </g>
+
+    <!-- copas de champán brindando (línea) -->
+    <g id="copas" fill="none" stroke="#fdfcf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- copa izquierda, inclinada hacia la derecha -->
+      <g transform="rotate(18 45 55)">
+        <path d="M31 16 h28 l-4 26 a10 12 0 0 1 -20 0 Z"/>
+        <path d="M45 58 v26 M33 88 h24"/>
+        <circle cx="41" cy="28" r="1.6" fill="#fdfcf9" stroke="none"/>
+        <circle cx="49" cy="34" r="1.3" fill="#fdfcf9" stroke="none"/>
+      </g>
+      <!-- copa derecha, inclinada hacia la izquierda -->
+      <g transform="rotate(-18 78 55)">
+        <path d="M64 16 h28 l-4 26 a10 12 0 0 1 -20 0 Z"/>
+        <path d="M78 58 v26 M66 88 h24"/>
+        <circle cx="74" cy="30" r="1.5" fill="#fdfcf9" stroke="none"/>
+        <circle cx="82" cy="26" r="1.2" fill="#fdfcf9" stroke="none"/>
+      </g>
+      <!-- burbujas -->
+      <circle cx="56" cy="8" r="1.6" fill="#fdfcf9" stroke="none"/>
+      <circle cx="63" cy="4" r="1.3" fill="#fdfcf9" stroke="none"/>
+      <circle cx="69" cy="10" r="1.4" fill="#fdfcf9" stroke="none"/>
+    </g>
+
+    <!-- traje y vestido (blanco, para círculo negro) -->
+    <g id="vestimenta-icono" fill="none" stroke="#fdfcf9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- saco -->
+      <path d="M12 30 L28 20 L36 17 M36 17 L44 20 L60 30 M36 17 L36 90 M12 30 L8 62 L16 66 M60 30 L64 62 L56 66"/>
+      <path d="M16 26 L16 92 H56 V26"/>
+      <path d="M28 20 L36 44 L44 20"/>
+      <!-- vestido -->
+      <path d="M82 16 C82 24 76 26 76 32 L88 42 L100 32 C100 26 94 24 94 16"/>
+      <path d="M76 32 L72 50 L104 50 L100 32"/>
+      <path d="M72 50 C62 68 60 78 62 92 H114 C116 78 114 68 104 50"/>
+    </g>
+
+    <!-- línea ondulada wedding day -->
+    <g id="onda">
+      <path d="M2 12 C 20 4, 40 4, 58 10 S 96 16, 118 8" fill="none" stroke="#4c463c" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- MÚSICA: guardá la canción como musica/cancion.mp3 -->
+<audio id="reproductor" preload="none" loop></audio>
+<button class="boton-musica" id="boton-musica" type="button" aria-pressed="false" aria-label="Reproducir música">
+  <svg class="ic-nota" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5a3 3 0 1 1-2-2.83V5.2l12-2.4v12.7a3 3 0 1 1-2-2.83V6.04l-8 1.6z"/></svg>
+  <svg class="ic-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+</button>
+
+<!-- ================= SOBRE DE ENTRADA (moño + solapas) ================= -->
+<div class="sobre-intro" id="sobre-intro" role="button" tabindex="0" aria-label="Abrir la invitación">
+  <div class="solapa solapa-izq"><div class="solapa-cara"></div></div>
+  <div class="solapa solapa-der"><div class="solapa-cara"></div></div>
+  <div class="solapa solapa-abajo"><div class="solapa-cara">
+    <img class="flor" src="fondos/flor-alpha.png" alt="" style="bottom:-40px; left:-50px; width:min(46vw,260px); transform:rotate(-20deg);">
+    <img class="flor" src="fondos/flor-alpha.png" alt="" style="bottom:-30px; right:-60px; width:min(40vw,230px); transform:rotate(30deg);">
+  </div></div>
+  <div class="solapa solapa-arriba"><div class="solapa-cara">
+    <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:-50px; left:-40px; width:min(50vw,280px); transform:rotate(160deg);">
+    <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:-30px; right:-50px; width:min(38vw,220px); transform:rotate(200deg);">
+  </div></div>
+
+  <div class="cinta cinta-arriba"></div>
+  <div class="cinta cinta-abajo"></div>
+
+  <img class="monio" src="fondos/monio.png" alt="" aria-hidden="true">
+
+  <div class="sobre-texto">
+    <p class="script" id="sobre-nombres">Leidy y Benjamín</p>
+    <span class="boton-abrir">Tocá para abrir</span>
+  </div>
+</div>
+
+<header id="nav-nombres">LEIDY Y BENJAMÍN</header>
+
+<!-- ================= PORTADA ================= -->
+<section class="papel">
+
+  <div class="portada bg-flores" style="background-image:url('fondos/flores-top.jpg'); background-position:top center;">
+    <div class="anillos" aria-hidden="true">
+      <img class="argolla argolla-a" src="fondos/argolla.png" alt="">
+      <img class="argolla argolla-b" src="fondos/argolla.png" alt="">
+      <img class="argolla argolla-cruce" src="fondos/argolla.png" alt="">
+      <svg class="destello" viewBox="78 4 24 24"><path d="M90 4 L92.5 13.5 L102 16 L92.5 18.5 L90 28 L87.5 18.5 L78 16 L87.5 13.5 Z" fill="#fff6c8"/></svg>
+    </div>
+    <h1 class="nombre-grande" id="nombre-grande">Leidy y Benjamín</h1>
+  </div>
+
+  <!-- FOTO PRINCIPAL: fotos/portada.jpg -->
+  <div class="foto-hero">
+    <div class="marco-parallax">
+      <img id="img-portada" src="fotos/portada.jpg" alt="Foto principal"
+           onerror="this.onerror=null;this.style.objectFit='contain';this.src=ph('fotos/portada.jpg')">
+    </div>
+  </div>
+
+  <p class="cita">"Nos convertimos en lo que amamos y quien amamos moldea aquello en lo que nos convertiremos" — Santa Clara de Asís</p>
+
+  <!-- FALTAN -->
+  <div class="faltan">
+    <p class="script">Faltan</p>
+    <div class="contador">
+      <div><b id="cd-d">--</b><span>Días</span></div>
+      <div><b id="cd-h">--</b><span>Horas</span></div>
+      <div><b id="cd-m">--</b><span>Minutos</span></div>
+      <div><b id="cd-s">--</b><span>Segundos</span></div>
+    </div>
+    <a class="boton-linea rsvp-link" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
+    <p class="limite-top rsvp-limite-txt"></p>
+  </div>
+
+
+  <!-- MEDALLÓN DE FECHA -->
+  <div class="medallon bg-flores" style="background-image:url('fondos/flores-cluster.jpg');">
+
+    <p class="mes" id="med-mes">Diciembre</p>
+    <div class="fila">
+      <div class="lado">
+        <span class="script" id="med-dia-sem">Sábado</span>
+        <span class="linea-doble"></span>
+      </div>
+      <div class="circulo-dia" id="med-dia">12</div>
+      <div class="lado">
+        <span class="display" id="med-hora">11:00 HS</span>
+        <span class="linea-doble"></span>
+      </div>
+    </div>
+    <p class="anho" id="med-anho">2026</p>
+  </div>
+
+  <!-- CARRUSEL: fotos/carrusel1.jpg ... carruselN.jpg (N = cantidad en el script) -->
+  <div class="carrusel">
+    <div class="carrusel-marco" id="carrusel"></div>
+    <div class="puntos" id="puntos"></div>
+  </div>
+</section>
+
+<!-- ================= NOS VAMOS A CASAR ================= -->
+<section class="oscuro banda">
+  <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:-40px; left:6%; width:230px; opacity:.28; transform:rotate(180deg);">
+  <h2 class="script">¡Nos Vamos a Casar!</h2>
+  <p>El amor es la fuerza que nos une y nos impulsa a comenzar esta nueva etapa. Acompáñenos a celebrar nuestra boda.</p>
+</section>
+
+<!-- ================= NUESTRA HISTORIA ================= -->
+<section class="papel historia">
+  <div class="encabezado"><h2 class="script">Nuestra Historia</h2></div>
+
+  <div class="foto-ancha">
+    <img src="fotos/historia.jpg" alt="Nuestra historia" style="object-position:center 22%;"
+         onerror="this.onerror=null;this.style.objectFit='contain';this.src=ph('fotos/historia.jpg')">
+  </div>
+
+  <div class="poema-bloque">
+    <h3 class="script">Cuando nos conocimos</h3>
+    <div class="poema">
+      <p>Todo empezó con una sonrisa casual<br>
+      y hoy nos vamos a casar.</p>
+      <p>De aquel primer encuentro<br>
+      nació una gran historia de amor.</p>
+    </div>
+  </div>
+
+  <div class="tres-fotos">
+    <img src="fotos/foto1.jpg" alt="Foto 1" style="object-position:center 22%;" onerror="this.onerror=null;this.src=ph('fotos/foto1.jpg')">
+    <img src="fotos/foto2.jpg" alt="Foto 2" style="object-position:center 40%;" onerror="this.onerror=null;this.src=ph('fotos/foto2.jpg')">
+    <img src="fotos/foto3.jpg" alt="Foto 3" onerror="this.onerror=null;this.src=ph('fotos/foto3.jpg')">
+  </div>
+</section>
+
+<!-- ================= CEREMONIA / RECEPCIÓN ================= -->
+<section class="oscuro lugares">
+  <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:10%; left:-110px; width:340px; opacity:.32; transform:rotate(90deg);">
+  <img class="flor" src="fondos/flor-alpha.png" alt="" style="bottom:6%; right:-120px; width:380px; opacity:.32; transform:rotate(-90deg);">
+
+  <div class="lugar-bloque">
+    <div class="icono-circulo"><svg viewBox="0 0 100 100"><use href="#iglesia"/></svg></div>
+    <h2 class="script">Ceremonia</h2>
+    <p class="hora" id="cer-hora">11:00 HS</p>
+    <p class="sitio" id="cer-lugar">Iglesia</p>
+    <a class="boton-circulo" id="cer-mapa" href="#" target="_blank" rel="noopener">VER<br>MAPA</a>
+  </div>
+
+  <div class="lugar-bloque">
+    <div class="icono-suelto"><svg viewBox="0 0 120 100"><use href="#copas"/></svg></div>
+    <h2 class="script">Recepción</h2>
+    <p class="hora" id="rec-hora">12:30 HS</p>
+    <p class="sitio" id="rec-lugar">Quinta</p>
+    <a class="boton-circulo" id="rec-mapa" href="#" target="_blank" rel="noopener">VER<br>MAPA</a>
+  </div>
+</section>
+
+<!-- ================= CÓDIGO DE VESTIMENTA ================= -->
+<section class="papel vestimenta bg-flores" style="background-image:url('fondos/flores-cluster2.jpg');">
+
+  <div class="icono-negro"><svg viewBox="0 0 124 100"><use href="#vestimenta-icono"/></svg></div>
+  <h2 class="script">Código de Vestimenta</h2>
+  <p class="semi">Semi - Formal</p>
+
+  <div class="inspiracion">
+    <!-- fotos de inspiración: fotos/inspiracion-ellas.jpg / fotos/inspiracion-ellos.jpg -->
+    <div class="marco-beige">
+      <img src="fotos/inspiracion-ellas.jpg" alt="Inspiración ellas" onerror="this.onerror=null;this.src=ph('inspiracion-ellas.jpg')">
+    </div>
+    <div class="inspiracion-centro">
+      <span class="display">Inspiración</span>
+      <span class="no-blanco"><b>✕</b> No blanco</span>
+    </div>
+    <div class="marco-beige">
+      <img src="fotos/inspiracion-ellos.jpg" alt="Inspiración ellos" onerror="this.onerror=null;this.src=ph('inspiracion-ellos.jpg')">
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOTO + NO NIÑOS ================= -->
+<section class="papel" style="padding-top:1rem;">
+  <div class="foto-ancha" style="max-width:1400px; margin:0 auto;">
+    <img src="fotos/foto4.jpg" alt="Foto pareja"
+         style="width:100%; height:min(82vh,740px); object-fit:cover; object-position:center 35%;"
+         onerror="this.onerror=null;this.style.objectFit='contain';this.src=ph('fotos/foto4.jpg')">
+  </div>
+
+  <div class="no-ninos bg-flores" style="background-image:url('fondos/flor-centro.jpg');">
+    <h2 class="script">No niños</h2>
+    <p>Amamos a sus niños pero queremos que en este día solo tengan que preocuparse por pasarla increíble</p>
+  </div>
+
+  <div class="wedding-day">
+    <svg viewBox="0 0 120 18"><use href="#onda"/></svg>
+    <span class="script">wedding day</span>
+    <svg viewBox="0 0 120 18" style="transform:scaleX(-1);"><use href="#onda"/></svg>
+  </div>
+
+  <!-- CONFIRMACIÓN -->
+  <div class="confirmacion bg-flores" style="background-image:url('fondos/flores-cluster3.jpg');">
+    <h2 class="script">Confirmación de asistencia</h2>
+    <p>Para nosotros, es muy importante que confirmes tu asistencia a la boda.</p>
+    <p class="limite rsvp-limite-txt"></p>
+    <a class="boton-ovalo rsvp-link" id="rsvp" href="#" target="_blank" rel="noopener">Confirmar<br>asistencia</a>
+  </div>
+
+  <div class="wedding-day">
+    <svg viewBox="0 0 120 18"><use href="#onda"/></svg>
+    <span class="script">wedding day</span>
+    <svg viewBox="0 0 120 18" style="transform:scaleX(-1);"><use href="#onda"/></svg>
+  </div>
+
+  <!-- REGALOS -->
+  <div class="regalos">
+    <div class="centro">
+      <h2 class="script">Regalos</h2>
+      <p>Nuestro mayor regalo es tu presencia en este día tan especial, pero si aún querés hacernos un presente podés ayudarnos con nuestra luna de miel.</p>
+      <div class="tarjeta-banco">
+        <dl class="datos-banco">
+          <dt>Banco</dt>   <dd id="rg-banco"></dd>  <span class="vacio"></span>
+          <dt>Titular</dt> <dd id="rg-nombre"></dd> <span class="vacio"></span>
+          <dt>Cuenta</dt>  <dd class="grande" id="rg-cuenta"></dd>
+          <button class="copiar" type="button" data-copiar="rg-cuenta" aria-label="Copiar número de cuenta">Copiar</button>
+          <dt>Alias</dt>   <dd class="grande" id="rg-alias"></dd>
+          <button class="copiar" type="button" data-copiar="rg-alias" aria-label="Copiar alias">Copiar</button>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="pie">Leidy y Benjamín</footer>
+
+<script>
+  /* ---- volcar datos ---- */
+  const F = new Date(BODA.fechaEvento);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  document.getElementById('nombre-grande').textContent = BODA.nombres;
+  document.getElementById('nav-nombres').textContent = BODA.nombres.toUpperCase();
+
+  document.getElementById('pie').textContent = BODA.nombres.toUpperCase();
+  document.title = BODA.nombres + " — ¡Nos Casamos!";
+
+  document.getElementById('med-mes').textContent = cap(F.toLocaleDateString('es', {month:'long'}));
+  document.getElementById('med-dia-sem').textContent = cap(F.toLocaleDateString('es', {weekday:'long'}));
+  document.getElementById('med-dia').textContent = F.getDate();
+  document.getElementById('med-anho').textContent = F.getFullYear();
+  document.getElementById('med-hora').textContent = BODA.ceremonia.hora;
+
+  document.getElementById('cer-hora').textContent  = BODA.ceremonia.hora;
+  document.getElementById('cer-lugar').textContent = BODA.ceremonia.lugar;
+  document.getElementById('cer-mapa').href         = BODA.ceremonia.mapa;
+  document.getElementById('rec-hora').textContent  = BODA.recepcion.hora;
+  document.getElementById('rec-lugar').textContent = BODA.recepcion.lugar;
+  document.getElementById('rec-mapa').href         = BODA.recepcion.mapa;
+  document.querySelectorAll('.rsvp-link').forEach(a => a.href = BODA.formularioRSVP);
+  document.querySelectorAll('.rsvp-limite-txt').forEach(p => {
+    if (BODA.fechaLimiteRSVP) p.textContent = 'Confirmá antes del ' + BODA.fechaLimiteRSVP;
+    else p.remove();
+  });
+
+  document.getElementById('rg-cuenta').textContent = BODA.regalos.cuenta;
+  document.getElementById('rg-banco').textContent  = BODA.regalos.banco;
+  document.getElementById('rg-nombre').textContent = BODA.regalos.nombre;
+  document.getElementById('rg-alias').textContent  = BODA.regalos.alias;
+
+  /* ---- música ---- */
+  const audio = document.getElementById('reproductor');
+  const btnMusica = document.getElementById('boton-musica');
+  audio.src = BODA.musica;
+  audio.addEventListener('error', () => { btnMusica.hidden = true; });
+  function estadoMusica(sonando){
+    btnMusica.setAttribute('aria-pressed', sonando);
+    btnMusica.setAttribute('aria-label', sonando ? 'Pausar música' : 'Reproducir música');
+  }
+  btnMusica.addEventListener('click', () => {
+    if (audio.paused) audio.play().then(() => estadoMusica(true)).catch(() => {});
+    else { audio.pause(); estadoMusica(false); }
+  });
+
+  /* ---- copiar datos bancarios ---- */
+  function copiarTexto(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+    return Promise.resolve();
+  }
+  document.querySelectorAll('.copiar').forEach(b => {
+    b.addEventListener('click', () => {
+      const t = document.getElementById(b.dataset.copiar).textContent.trim();
+      copiarTexto(t).then(() => {
+        b.textContent = 'Copiado'; b.classList.add('ok');
+        setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 2000);
+      });
+    });
+  });
+
+  /* ---- cuenta regresiva ---- */
+  function tick(){
+    const diff = Math.max(0, F.getTime() - Date.now());
+    document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
+    document.getElementById('cd-h').textContent = Math.floor(diff%86400000/3600000);
+    document.getElementById('cd-m').textContent = Math.floor(diff%3600000/60000);
+    document.getElementById('cd-s').textContent = Math.floor(diff%60000/1000);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- carrusel: fotos/carrusel1..N.jpg (para agregar fotos: subí N y guardá carrusel4.jpg, etc.) ---- */
+  const marco = document.getElementById('carrusel');
+  const puntos = document.getElementById('puntos');
+  const N = 3;
+  for (let i = 1; i <= N; i++){
+    const im = document.createElement('img');
+    im.src = `fotos/carrusel${i}.jpg`;
+    im.alt = `Foto ${i}`;
+    im.onerror = function(){ this.onerror = null; this.style.objectFit = 'contain'; this.src = ph(`fotos/carrusel${i}.jpg`); };
+    if (i === 1) im.classList.add('activa');
+    marco.appendChild(im);
+    const b = document.createElement('button');
+    if (i === 1) b.classList.add('activa');
+    b.addEventListener('click', () => mostrar(i - 1));
+    puntos.appendChild(b);
+  }
+  let actual = 0, timer = setInterval(() => mostrar((actual + 1) % N), 4500);
+  function mostrar(i){
+    marco.children[actual].classList.remove('activa');
+    puntos.children[actual].classList.remove('activa');
+    actual = i;
+    marco.children[actual].classList.add('activa');
+    puntos.children[actual].classList.add('activa');
+  }
+
+  /* ---- animación portada: espera a la fuente para que la letra no salte ---- */
+  const iniciarPortada = (function(){
+    const portada = document.querySelector('.portada');
+    let hecho = false;
+    return () => { if (!hecho){ hecho = true; portada.classList.add('animar'); setTimeout(() => portada.classList.add('fin'), 4000); } };
+  })();
+
+  /* ---- sobre de entrada: 1) se desata el moño  2) se abren las solapas ---- */
+  (function(){
+    const intro = document.getElementById('sobre-intro');
+
+    /* puntas de las solapas redondeadas: recorte con curvas según el tamaño de pantalla */
+    function puntasRedondeadas(){
+      const W = innerWidth, H = innerHeight, r = Math.min(W, H) * 0.16;
+      const hacia = (t, a) => { const dx = a[0]-t[0], dy = a[1]-t[1], d = Math.hypot(dx, dy);
+                                return [t[0] + dx*r/d, t[1] + dy*r/d]; };
+      // [esquina A, punta, esquina B] de cada triángulo (mismas medidas que el CSS)
+      const formas = {
+        'solapa-arriba': [[0,0], [W*.5,H*.57], [W,0]],
+        'solapa-izq':    [[0,0], [W*.54,H*.5], [0,H]],
+        'solapa-der':    [[W,0], [W*.46,H*.5], [W,H]],
+        'solapa-abajo':  [[0,H], [W*.5,H*.45], [W,H]]
+      };
+      for (const [clase, [a, t, b]] of Object.entries(formas)){
+        const p1 = hacia(t, a), p2 = hacia(t, b);
+        const d = `M${a} L${p1} Q${t} ${p2} L${b} Z`;
+        intro.querySelector('.' + clase + ' .solapa-cara').style.clipPath = `path('${d}')`;
+      }
+    }
+    if (CSS.supports('clip-path', "path('M0 0')")){
+      puntasRedondeadas();
+      addEventListener('resize', puntasRedondeadas);
+    }
+    document.getElementById('sobre-nombres').textContent = BODA.nombres;
+    document.body.classList.add('con-sobre');
+
+    const rapido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let abierto = false;
+    function abrir(){
+      if (abierto) return;
+      abierto = true;
+      // el toque es un gesto del usuario: el navegador deja arrancar la música
+      audio.play().then(() => estadoMusica(true)).catch(() => {});
+      intro.classList.add('desatar');
+      setTimeout(() => {
+        intro.classList.add('abrir');
+        document.body.classList.remove('con-sobre');
+        window.scrollTo(0, 0);
+      }, rapido ? 50 : 1000);
+      setTimeout(() => {
+        intro.style.pointerEvents = 'none';
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(iniciarPortada);
+      }, rapido ? 100 : 1500);
+      setTimeout(() => intro.remove(), rapido ? 900 : 3000);
+    }
+    intro.addEventListener('click', abrir);
+    intro.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrir(); }
+    });
+  })();
+
+  /* ---- parallax foto portada: arranca arriba, baja con el scroll ---- */
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const img = document.getElementById('img-portada');
+    const marco = img.parentElement;
+    let pendiente = false;
+    function mover(){
+      pendiente = false;
+      const r = marco.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const top0 = r.top + window.scrollY;           // posición del marco en la página
+      const ini = Math.max(0, top0 - vh);            // scroll donde empieza a verse
+      const fin = top0 + r.height;                   // scroll donde termina de salir arriba
+      const p = Math.min(1, Math.max(0, (window.scrollY - ini) / (fin - ini)));
+      const recorrido = Math.max(0, img.offsetHeight - r.height);
+      img.style.transform = `translate3d(0, ${-p * recorrido}px, 0)`;
+    }
+    function pedir(){ if (!pendiente){ pendiente = true; requestAnimationFrame(mover); } }
+    addEventListener('scroll', pedir, {passive:true});
+    addEventListener('resize', pedir);
+    img.addEventListener('load', mover);
+    mover();
+  })();
+</script>
+</body>
+</html>
