@@ -82,6 +82,7 @@ function ph(nombre){
     --tinta:      #35322c;
     --tinta-suave:#6d675d;
     --blanco:     #fdfcf9;
+    --dorado:     linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15);
 
     --serif:   'Frank Ruhl Libre', Georgia, serif;
     --script:  'Mrs Saint Delafield', cursive;
@@ -482,8 +483,9 @@ function ph(nombre){
     margin-top:2rem;
     width:210px; height:110px;
     border-radius:50%;
-    background:var(--beige);
-    color:#3f3a33;
+    background:var(--dorado);
+    color:#3d2a08; text-shadow:0 1px 0 rgba(255,240,190,.45);
+    box-shadow:0 4px 14px rgba(60,40,10,.3), inset 0 1px 0 rgba(255,255,255,.45);
     text-decoration:none;
     font-family:var(--display);
     font-size:.95rem; letter-spacing:.2em;
@@ -499,12 +501,15 @@ function ph(nombre){
   .boton-linea{
     display:inline-block; margin-top:2.4rem;
     padding:.85rem 1.8rem;
-    border:1px solid #4c463c; border-radius:999px;
-    color:#4c463c; text-decoration:none;
+    border:none; border-radius:999px;
+    background:var(--dorado);
+    color:#3d2a08; text-shadow:0 1px 0 rgba(255,240,190,.45);
+    box-shadow:0 4px 14px rgba(60,40,10,.3), inset 0 1px 0 rgba(255,255,255,.45);
+    text-decoration:none;
     font-family:var(--display); font-size:.95rem; letter-spacing:.12em;
-    transition:background .2s ease, color .2s ease;
+    transition:transform .25s ease;
   }
-  .boton-linea:hover{ background:#4c463c; color:var(--blanco); }
+  .boton-linea:hover{ transform:scale(1.05); }
   .faltan .limite-top{ margin-top:.8rem; font-size:1rem; font-style:italic; color:#5e584f; }
 
   /* ================= regalos ================= */
