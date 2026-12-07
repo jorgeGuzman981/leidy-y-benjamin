@@ -163,7 +163,7 @@ function ph(nombre){
   header{
     padding:.9rem 1.4rem;
     text-align:center;
-    font-size:.72rem;
+    font-size:.85rem;
     letter-spacing:.22em;
     text-transform:uppercase;
     background:var(--papel);
@@ -244,7 +244,7 @@ function ph(nombre){
   /* ================= faltan / contador ================= */
   .faltan{ padding:1rem 1rem 3rem; text-align:center; }
   .faltan .script{ font-size:clamp(3.2rem,8vw,4.6rem); margin-bottom:1.4rem; }
-  .contador{ display:flex; justify-content:center; gap:clamp(1.4rem,6vw,4rem); flex-wrap:wrap; }
+  .contador{ display:flex; justify-content:center; gap:clamp(.9rem,4.5vw,4rem); flex-wrap:wrap; }
   .contador b{
     display:block;
     font-family:var(--serif);
@@ -253,7 +253,7 @@ function ph(nombre){
     line-height:1.15;
   }
   .contador span{
-    font-size:.76rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+    font-size:clamp(.74rem,3.3vw,.84rem); letter-spacing:.12em; text-transform:uppercase; font-weight:700;
   }
 
   /* ================= música ================= */
@@ -433,12 +433,12 @@ function ph(nombre){
   }
   .boton-circulo{
     display:inline-flex; align-items:center; justify-content:center;
-    width:92px; height:92px; border-radius:50%;
+    width:98px; height:98px; border-radius:50%;
     background:var(--blanco);
     color:#3f3a33;
     text-decoration:none;
     font-family:var(--display);
-    font-size:.82rem; font-weight:500; letter-spacing:.14em;
+    font-size:.92rem; font-weight:500; letter-spacing:.14em;
     line-height:1.5;
     transition:transform .25s ease;
   }
@@ -476,7 +476,7 @@ function ph(nombre){
   .inspiracion-centro .display{ font-size:.95rem; color:#55504a; }
   .no-blanco{
     display:flex; align-items:center; gap:.5rem;
-    font-family:var(--display); letter-spacing:.25em; font-size:.85rem; color:#55504a;
+    font-family:var(--display); letter-spacing:.22em; font-size:.95rem; color:#55504a;
   }
   .no-blanco b{ font-size:1.1rem; font-weight:400; }
 
@@ -494,7 +494,7 @@ function ph(nombre){
     display:flex; align-items:center; justify-content:center; gap:.8rem;
     padding:2.4rem 1rem;
   }
-  .wedding-day .script{ font-size:1.7rem; color:#4c463c; white-space:nowrap; }
+  .wedding-day .script{ font-size:2.2rem; color:#4c463c; white-space:nowrap; }
   .wedding-day svg{ width:min(120px,26vw); height:18px; }
 
   /* ================= confirmación ================= */
@@ -583,7 +583,7 @@ function ph(nombre){
   .alias-num{ display:inline-flex; align-items:center; gap:.4rem; font-size:clamp(1.25rem,5.4vw,1.8rem); font-weight:700; letter-spacing:.03em; white-space:nowrap; }
   .aviso-copia{
     position:absolute; left:0; right:0; bottom:.3rem;
-    font-size:.8rem; font-style:italic; text-align:center;
+    font-size:.9rem; font-style:italic; text-align:center;
     opacity:0; transition:opacity .25s ease; pointer-events:none;
   }
   .aviso-copia.ver{ opacity:1; }
@@ -720,7 +720,7 @@ function ph(nombre){
   footer{
     padding:2rem 1rem;
     text-align:center;
-    font-size:.7rem;
+    font-size:.82rem;
     letter-spacing:.25em;
     text-transform:uppercase;
     color:var(--tinta-suave);
@@ -926,7 +926,7 @@ function ph(nombre){
     <p class="mes" id="med-mes">Diciembre</p>
     <div class="fila">
       <div class="lado">
-        <span class="script" id="med-dia-sem">Sábado</span>
+        <span class="display" id="med-dia-sem">Sábado</span>
         <span class="linea-doble"></span>
       </div>
       <div class="circulo-dia" id="med-dia">12</div>
