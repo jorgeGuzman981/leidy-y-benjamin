@@ -71,7 +71,7 @@ function ph(nombre){
 </script>
 
 <link rel="preload" as="image" href="fondos/monio.png" fetchpriority="high">
-<link rel="preload" as="image" href="fondos/sobre-blanco.jpg">
+<link rel="preload" as="image" href="fondos/sobre-papel.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:ital,wght@0,400;0,500;0,700;1,400&family=Mrs+Saint+Delafield&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
@@ -608,19 +608,22 @@ function ph(nombre){
   }
   .solapa-cara{
     position:absolute; inset:0;
-    background:
-      linear-gradient(var(--luz,rgba(0,0,0,0)), var(--luz,rgba(0,0,0,0))),
-      url('fondos/sobre-blanco.jpg') center/cover;
+    /* papel de algodón liso con fibras y puntitos; cada solapa tiene su propia luz
+       (con filter, no con colores: así el modo oscuro forzado no lo invierte) */
+    background:url('fondos/sobre-papel.jpg') center/cover;
+    filter:brightness(var(--luz,1));
   }
   .solapa-cara .flor{ opacity:.95; }
-  .solapa-izq   { z-index:1; transform-origin:left center; filter:drop-shadow(3px 0 8px rgba(40,30,20,.35)); }
-  .solapa-der   { z-index:1; transform-origin:right center; filter:drop-shadow(-3px 0 8px rgba(40,30,20,.35)); }
-  .solapa-abajo { z-index:2; transform-origin:center bottom; filter:drop-shadow(0 -4px 10px rgba(40,30,20,.4)); }
-  .solapa-arriba{ z-index:3; transform-origin:center top; filter:drop-shadow(0 6px 14px rgba(40,30,20,.5)); }
-  .solapa-izq   .solapa-cara{ clip-path:polygon(0 0, 54% 50%, 0 100%); --luz:rgba(255,255,255,.06); }
-  .solapa-der   .solapa-cara{ clip-path:polygon(100% 0, 46% 50%, 100% 100%); --luz:rgba(0,0,0,.05); }
-  .solapa-abajo .solapa-cara{ clip-path:polygon(0 100%, 50% 45%, 100% 100%); --luz:rgba(0,0,0,.09); }
-  .solapa-arriba .solapa-cara{ clip-path:polygon(0 0, 100% 0, 50% 57%); --luz:rgba(255,255,255,.1); }
+  /* sombras como en un sobre real: una fina y marcada pegada al borde (el doblez)
+     + una suave y ancha; la solapa de arriba es la que más sombra proyecta */
+  .solapa-izq   { z-index:1; transform-origin:left center;  filter:drop-shadow(1px 0 1px rgba(60,48,35,.30)) drop-shadow(4px 0 9px rgba(60,48,35,.20)); }
+  .solapa-der   { z-index:1; transform-origin:right center; filter:drop-shadow(-1px 0 1px rgba(60,48,35,.30)) drop-shadow(-4px 0 9px rgba(60,48,35,.20)); }
+  .solapa-abajo { z-index:2; transform-origin:center bottom; filter:drop-shadow(0 -1px 1px rgba(60,48,35,.32)) drop-shadow(0 -5px 12px rgba(60,48,35,.22)); }
+  .solapa-arriba{ z-index:3; transform-origin:center top;    filter:drop-shadow(0 1px 1.5px rgba(60,48,35,.38)) drop-shadow(0 8px 18px rgba(60,48,35,.30)); }
+  .solapa-izq   .solapa-cara{ clip-path:polygon(0 0, 54% 50%, 0 100%);         --luz:.965; }
+  .solapa-der   .solapa-cara{ clip-path:polygon(100% 0, 46% 50%, 100% 100%);   --luz:.945; }
+  .solapa-abajo .solapa-cara{ clip-path:polygon(0 100%, 50% 45%, 100% 100%);   --luz:.985; }
+  .solapa-arriba .solapa-cara{ clip-path:polygon(0 0, 100% 0, 50% 57%);        --luz:1.02; }
 
   /* cinta satinada vertical, partida en dos mitades */
   .cinta{
@@ -668,7 +671,8 @@ function ph(nombre){
   .sobre-texto{
     position:absolute; left:0; right:0; bottom:clamp(2.2rem,8vh,4.5rem); z-index:5;
     text-align:center; color:#fdfcf9;
-    text-shadow:0 1px 8px rgba(40,30,20,.45);
+    /* papel claro: sombra más marcada para que el nombre blanco se lea */
+    text-shadow:0 1px 2px rgba(60,45,30,.55), 0 2px 14px rgba(60,45,30,.5);
     transition:opacity .5s ease;
     pointer-events:none;
   }
