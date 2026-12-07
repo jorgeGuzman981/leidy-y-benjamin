@@ -30,17 +30,17 @@
 <script>
 const BODA = {
   nombres: "Leidy y Benjamín",                        // nombres de la pareja
-  fechaEvento: "2027-02-06T19:00:00-03:00",        // fecha y hora exacta (cuenta regresiva + medallón)
+  fechaEvento: "2027-02-06T19:30:00-03:00",        // fecha y hora exacta (cuenta regresiva + medallón)
 
   ceremonia: {
     lugar: "Parroquia Nuestra Señora de los Milagros Caacupemí",
-    hora: "19:00 HS",
+    hora: "19:30 HS",
     mapa: "https://share.google/3BKeib5kYSDoUN8Ys"  // link de Google Maps
   },
-  recepcion: {                                     // FALTA: lugar, hora y link reales
-    lugar: "Quinta El Terreno",
-    hora: "12:30 HS",
-    mapa: "https://www.google.com/maps"            // link de Google Maps
+  recepcion: {
+    lugar: "Brasas y Leñas",
+    hora: "21:00 HS",
+    mapa: "https://maps.app.goo.gl/74oA6D3Wjm1bLNgS6"  // link de Google Maps
   },
 
   formularioRSVP: "https://wa.me/595994882717?text=" + encodeURIComponent("Confirmo mi asistencia"),  // WhatsApp con mensaje precargado
@@ -369,7 +369,6 @@ function ph(nombre){
   .tx *{ -webkit-text-fill-color:currentColor; }
   .tx .tx{ -webkit-text-fill-color:transparent; }
   .tx-envoltura{ text-align:center; }
-  .copiar.tx:hover, .copiar.tx.ok{ background-image:none !important; -webkit-text-fill-color:currentColor; }
 
   /* ================= banda nos casamos ================= */
   .banda{ padding:3.2rem 1.4rem; text-align:center; }
@@ -522,7 +521,7 @@ function ph(nombre){
     transition:transform .25s ease;
   }
   .boton-ovalo:hover{ transform:scale(1.06); }
-  .boton-ovalo:focus-visible, .boton-linea:focus-visible, .copiar:focus-visible{ outline:2px solid #4c463c; outline-offset:4px; }
+  .boton-ovalo:focus-visible, .boton-linea:focus-visible{ outline:2px solid #4c463c; outline-offset:4px; }
   .confirmacion .limite{ margin-top:.6rem; font-style:italic; color:#5e584f; }
 
   /* acceso rápido a confirmar, debajo del contador */
@@ -549,46 +548,45 @@ function ph(nombre){
     max-width:30em;
     color:#5e584f;
   }
+  /* tarjeta: datos a la izquierda (etiqueta: valor), alias grande a la derecha.
+     Si no entra a lo ancho, el alias baja centrado debajo de los datos. */
   .tarjeta-banco{
+    position:relative;
     display:flex; align-items:center; justify-content:center;
-    gap:clamp(1.2rem,5vw,3rem);
-    flex-wrap:wrap;
+    flex-wrap:wrap; gap:.9rem clamp(1rem,5vw,3.2rem);
     background:var(--beige);
-    border-radius:14px;
+    border-radius:16px;
     max-width:540px;
     margin:0 auto;
-    padding:1.4rem 2rem;
+    padding:1.2rem clamp(.9rem,4vw,2rem) 1.6rem;
     color:#3f3a33;
   }
   .datos-banco{
-    display:grid; grid-template-columns:auto 1fr auto;
-    align-items:center; column-gap:1rem; row-gap:.55rem;
-    width:100%; margin:0; text-align:left;
+    display:grid; grid-template-columns:auto auto;
+    column-gap:.5rem; row-gap:.15rem; align-items:baseline;
+    margin:0; text-align:left;
+    font-size:clamp(.86rem,3.4vw,1.1rem);
   }
-  .datos-banco dt{ font-family:var(--display); font-size:.88rem; letter-spacing:.06em; }
-  .datos-banco dd{ margin:0; font-size:1.05rem; font-weight:500; overflow-wrap:break-word; }
-  .datos-banco dd.grande{ white-space:nowrap; }   /* números de cuenta/alias nunca se parten */
-  .datos-banco dd.grande{ font-size:1.2rem; font-weight:700; letter-spacing:.03em; }
-  .datos-banco .vacio{ grid-column:3; }
-  .copiar{
-    font:inherit; font-family:var(--display); font-size:.84rem; letter-spacing:.08em;
-    padding:.55rem 1rem; min-height:40px; border-radius:999px;
-    border:1px solid #3f3a33; background:transparent; color:#3f3a33;
-    cursor:pointer; min-width:84px;
-    transition:background .2s ease, color .2s ease;
+  .datos-banco dt{ text-align:right; }
+  .datos-banco dd{ margin:0; font-weight:700; overflow-wrap:anywhere; }
+  .copiable{
+    font:inherit; color:inherit; background:none; border:0; padding:0; margin:0;
+    cursor:pointer; text-align:inherit;
+    display:inline-flex; align-items:center; gap:.4rem;
+    -webkit-tap-highlight-color:transparent;
   }
-  .copiar:hover, .copiar.ok{ background:#3f3a33; color:var(--beige-cl); }
-  /* pantallas chicas: etiqueta arriba, dato + botón copiar abajo */
-  @media (max-width:520px){
-    .tarjeta-banco{ padding:1.3rem 1.2rem; }
-    .datos-banco{ grid-template-columns:1fr auto; column-gap:.8rem; row-gap:0; }
-    .datos-banco dt{ grid-column:1 / -1; font-size:.72rem; letter-spacing:.14em; opacity:.8; margin-top:.9rem; }
-    .datos-banco dt:first-child{ margin-top:0; }
-    .datos-banco dd{ grid-column:1; align-self:center; }
-    .datos-banco dd:has(+ .vacio){ grid-column:1 / -1; }   /* sin botón: usa todo el ancho */
-    .datos-banco .vacio{ display:none; }
-    .datos-banco .copiar{ grid-column:2; min-width:0; padding:.45rem .9rem; min-height:36px; }
+  .copiable svg{ width:.95em; height:.95em; opacity:.55; flex:none; }
+  .copiable:focus-visible{ outline:2px solid #3f3a33; outline-offset:4px; border-radius:4px; }
+  #rg-cuenta{ white-space:nowrap; }
+  .alias{ flex-direction:column; gap:0; text-align:center; line-height:1.25; }
+  .alias-tit{ font-size:clamp(1.1rem,4.6vw,1.6rem); font-weight:700; }
+  .alias-num{ display:inline-flex; align-items:center; gap:.4rem; font-size:clamp(1.25rem,5.4vw,1.8rem); font-weight:700; letter-spacing:.03em; white-space:nowrap; }
+  .aviso-copia{
+    position:absolute; left:0; right:0; bottom:.3rem;
+    font-size:.8rem; font-style:italic; text-align:center;
+    opacity:0; transition:opacity .25s ease; pointer-events:none;
   }
+  .aviso-copia.ver{ opacity:1; }
 
   /* ================= sobre de entrada (pantalla completa) ================= */
   .sobre-intro{ display:none; }
@@ -912,7 +910,7 @@ function ph(nombre){
       </div>
       <div class="circulo-dia" id="med-dia">12</div>
       <div class="lado">
-        <span class="display" id="med-hora">11:00 HS</span>
+        <span class="display" id="med-hora">19:30 HS</span>
         <span class="linea-doble"></span>
       </div>
     </div>
@@ -967,7 +965,7 @@ function ph(nombre){
   <div class="lugar-bloque">
     <div class="icono-circulo"><svg viewBox="0 0 100 100"><use href="#iglesia"/></svg></div>
     <h2 class="script">Ceremonia</h2>
-    <p class="hora" id="cer-hora">11:00 HS</p>
+    <p class="hora" id="cer-hora">19:30 HS</p>
     <p class="sitio" id="cer-lugar">Iglesia</p>
     <a class="boton-circulo" id="cer-mapa" href="#" target="_blank" rel="noopener">VER<br>MAPA</a>
   </div>
@@ -975,8 +973,8 @@ function ph(nombre){
   <div class="lugar-bloque">
     <div class="icono-suelto"><svg viewBox="0 0 120 100"><use href="#copas"/></svg></div>
     <h2 class="script">Recepción</h2>
-    <p class="hora" id="rec-hora">12:30 HS</p>
-    <p class="sitio" id="rec-lugar">Quinta</p>
+    <p class="hora" id="rec-hora">21:00 HS</p>
+    <p class="sitio" id="rec-lugar">Brasas y Leñas</p>
     <a class="boton-circulo" id="rec-mapa" href="#" target="_blank" rel="noopener">VER<br>MAPA</a>
   </div>
 </section>
@@ -1043,13 +1041,16 @@ function ph(nombre){
       <p>Nuestro mayor regalo es tu presencia en este día tan especial, pero si aún querés hacernos un presente podés ayudarnos con nuestra luna de miel.</p>
       <div class="tarjeta-banco">
         <dl class="datos-banco">
-          <dt>Banco</dt>   <dd id="rg-banco"></dd>  <span class="vacio"></span>
-          <dt>Titular</dt> <dd id="rg-nombre"></dd> <span class="vacio"></span>
-          <dt>Cuenta</dt>  <dd class="grande" id="rg-cuenta"></dd>
-          <button class="copiar" type="button" data-copiar="rg-cuenta" aria-label="Copiar número de cuenta">Copiar</button>
-          <dt>Alias</dt>   <dd class="grande" id="rg-alias"></dd>
-          <button class="copiar" type="button" data-copiar="rg-alias" aria-label="Copiar alias">Copiar</button>
+          <dt>Cuenta:</dt>
+          <dd><button class="copiable" type="button" data-copiar="rg-cuenta" aria-label="Copiar número de cuenta"><span id="rg-cuenta"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></dd>
+          <dt>Banco:</dt>  <dd id="rg-banco"></dd>
+          <dt>Nombre:</dt> <dd id="rg-nombre"></dd>
         </dl>
+        <button class="copiable alias" type="button" data-copiar="rg-alias" aria-label="Copiar alias">
+          <span class="alias-tit">Alias</span>
+          <span class="alias-num"><span id="rg-alias"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span>
+        </button>
+        <p class="aviso-copia" id="aviso-copia" role="status" aria-live="polite">Copiado</p>
       </div>
     </div>
   </div>
@@ -1113,12 +1114,16 @@ function ph(nombre){
     try { document.execCommand('copy'); } finally { ta.remove(); }
     return Promise.resolve();
   }
-  document.querySelectorAll('.copiar').forEach(b => {
+  const aviso = document.getElementById('aviso-copia');
+  let avisoT;
+  document.querySelectorAll('.copiable').forEach(b => {
     b.addEventListener('click', () => {
       const t = document.getElementById(b.dataset.copiar).textContent.trim();
       copiarTexto(t).then(() => {
-        b.textContent = 'Copiado'; b.classList.add('ok');
-        setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 2000);
+        aviso.textContent = (b.dataset.copiar === 'rg-alias' ? 'Alias' : 'Número de cuenta') + ' copiado';
+        aviso.classList.add('ver');
+        clearTimeout(avisoT);
+        avisoT = setTimeout(() => aviso.classList.remove('ver'), 2000);
       });
     });
   });
