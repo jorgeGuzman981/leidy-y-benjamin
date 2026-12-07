@@ -613,7 +613,11 @@ function ph(nombre){
     background:url('fondos/sobre-papel.jpg') center/cover;
     filter:brightness(var(--luz,1));
   }
-  .solapa-cara .flor{ opacity:.95; }
+  /* gardenias con cuerpo: más contraste y sombra para que se despeguen del papel crema */
+  .solapa-cara .flor{
+    opacity:1;
+    filter:contrast(1.08) saturate(.85) drop-shadow(0 3px 6px rgba(70,55,35,.35));
+  }
   /* sombras como en un sobre real: una fina y marcada pegada al borde (el doblez)
      + una suave y ancha; la solapa de arriba es la que más sombra proyecta */
   .solapa-izq   { z-index:1; transform-origin:left center;  filter:drop-shadow(1px 0 1px rgba(60,48,35,.30)) drop-shadow(4px 0 9px rgba(60,48,35,.20)); }
@@ -842,15 +846,21 @@ function ph(nombre){
 
 <!-- ================= SOBRE DE ENTRADA (moño + solapas) ================= -->
 <div class="sobre-intro" id="sobre-intro" role="button" tabindex="0" aria-label="Abrir la invitación">
-  <div class="solapa solapa-izq"><div class="solapa-cara"></div></div>
-  <div class="solapa solapa-der"><div class="solapa-cara"></div></div>
+  <div class="solapa solapa-izq"><div class="solapa-cara">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:calc(50% - 130px); left:-95px; width:min(62vw,330px); transform:rotate(75deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:calc(50% + 60px); left:-70px; width:min(40vw,210px); transform:rotate(-35deg);">
+  </div></div>
+  <div class="solapa solapa-der"><div class="solapa-cara">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:calc(50% - 210px); right:-90px; width:min(58vw,310px); transform:rotate(-80deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:calc(50% - 10px); right:-75px; width:min(42vw,220px); transform:rotate(40deg);">
+  </div></div>
   <div class="solapa solapa-abajo"><div class="solapa-cara">
-    <img class="flor" src="fondos/flor-alpha.png" alt="" style="bottom:-40px; left:-50px; width:min(46vw,260px); transform:rotate(-20deg);">
-    <img class="flor" src="fondos/flor-alpha.png" alt="" style="bottom:-30px; right:-60px; width:min(40vw,230px); transform:rotate(30deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="bottom:-50px; left:-60px; width:min(60vw,330px); transform:rotate(-20deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="bottom:-40px; right:-70px; width:min(54vw,300px); transform:rotate(30deg);">
   </div></div>
   <div class="solapa solapa-arriba"><div class="solapa-cara">
-    <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:-50px; left:-40px; width:min(50vw,280px); transform:rotate(160deg);">
-    <img class="flor" src="fondos/flor-alpha.png" alt="" style="top:-30px; right:-50px; width:min(38vw,220px); transform:rotate(200deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:-60px; left:-55px; width:min(66vw,360px); transform:rotate(160deg);">
+    <img class="flor" src="fondos/flor-sobre.png" alt="" style="top:-40px; right:-65px; width:min(52vw,290px); transform:rotate(200deg);">
   </div></div>
 
   <div class="cinta cinta-arriba"></div>
