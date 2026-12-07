@@ -88,7 +88,7 @@ function ph(nombre){
     --tinta:      #35322c;
     --tinta-suave:#6d675d;
     --blanco:     #fdfcf9;
-    --dorado:     linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15);
+    --dorado:     url('fondos/dorado.jpg') center/100% 100%;   /* imagen: el modo oscuro forzado no la invierte */
 
     --serif:   'Frank Ruhl Libre', Georgia, serif;
     --script:  'Mrs Saint Delafield', cursive;
@@ -263,8 +263,8 @@ function ph(nombre){
     display:grid; place-items:center;
     border:2px solid transparent;
     background:
-      linear-gradient(var(--papel),var(--papel)) padding-box,
-      linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15) border-box;
+      url('fondos/papel.jpg') center/600px auto padding-box,
+      url('fondos/dorado.jpg') center/100% 100% border-box;
     color:#8a6418;
     box-shadow:0 4px 14px rgba(60,45,20,.18);
     cursor:pointer;
@@ -352,6 +352,24 @@ function ph(nombre){
     border:none; background:#b9b2a6; cursor:pointer; padding:0;
   }
   .puntos button.activa{ background:#55504a; }
+  .puntos button{ background-image:var(--tex-punto,none); }
+  .puntos button.activa{ background-image:var(--tex-punto-on,none); }
+
+  /* ===== a prueba de modo oscuro forzado (Samsung Internet, Android viejos) =====
+     Esos navegadores oscurecen fondos claros y aclaran textos oscuros, pero no tocan
+     imágenes. El script del final reemplaza cada color por una textura-imagen del
+     mismo tono: .tf = fondo, .tx = texto pintado con imagen (background-clip:text). */
+  .tf{ background-image:var(--tf) !important; }
+  .tx{
+    background-image:var(--tx) !important;
+    -webkit-background-clip:text !important; background-clip:text !important;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none !important;
+  }
+  .tx *{ -webkit-text-fill-color:currentColor; }
+  .tx .tx{ -webkit-text-fill-color:transparent; }
+  .tx-envoltura{ text-align:center; }
+  .copiar.tx:hover, .copiar.tx.ok{ background-image:none !important; -webkit-text-fill-color:currentColor; }
 
   /* ================= banda nos casamos ================= */
   .banda{ padding:3.2rem 1.4rem; text-align:center; }
@@ -616,13 +634,9 @@ function ph(nombre){
   }
   .cinta::before{
     content:""; position:absolute; inset:0;
-    /* cinta plana de satén: color parejo, bordes finos, brillo diagonal y hilos */
-    background:
-      linear-gradient(90deg, rgba(165,138,130,.5) 0, rgba(165,138,130,0) 2px, rgba(165,138,130,0) calc(100% - 2px), rgba(165,138,130,.5) 100%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,0) 1px 3px),
-      linear-gradient(160deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 60%),
-      linear-gradient(90deg,#e2d6d1,#efe7e2 35%,#f4eeea 55%,#e6dbd6);
-    background-size:100% 100%, 100% 100%, 100% 60vh, 100% 100%;
+    /* cinta plana de satén (bordes finos, brillo diagonal y hilos) en imagen:
+       el modo oscuro forzado de Android invierte degradados CSS pero no fotos */
+    background:url('fondos/cinta.jpg') 0 0/100% 60vh repeat-y;
   }
   /* dos mitades: se cortan bajo el nudo. Las puntas en V están en los extremos
      del centro (tapadas por el moño) y se ven cuando una sube y la otra baja.
@@ -665,7 +679,7 @@ function ph(nombre){
     display:inline-block; margin-top:1rem;
     padding:.8rem 1.9rem .75rem;
     border-radius:999px;
-    background:linear-gradient(135deg,#f6e27a,#d4a537 35%,#b17d1e 60%,#e9c96a 80%,#9c6d15);
+    background:var(--dorado);
     color:#3d2a08; text-shadow:0 1px 0 rgba(255,240,190,.45);
     font-family:var(--display); font-size:.78rem; letter-spacing:.28em; text-transform:uppercase;
     box-shadow:0 4px 14px rgba(60,40,10,.35), inset 0 1px 0 rgba(255,255,255,.45);
@@ -1231,6 +1245,60 @@ function ph(nombre){
     addEventListener('resize', pedir);
     img.addEventListener('load', mover);
     mover();
+  })();
+
+  /* ---- a prueba de modo oscuro forzado ----
+     Samsung Internet y otros navegadores de Android oscurecen los fondos claros y
+     aclaran los textos oscuros (ignoran color-scheme), pero no tocan las imágenes.
+     Por eso cada color de fondo y cada texto oscuro pasa a pintarse con una
+     textura-imagen del mismo tono (con un poco de grano, para que el navegador
+     la trate como foto y no como ícono). En navegadores normales se ve igual. */
+  (function(){
+    const cache = {};
+    function textura(css){
+      if (cache[css]) return cache[css];
+      const m = css.match(/[\d.]+/g).map(Number);
+      const n = 128, c = document.createElement('canvas');
+      c.width = c.height = n;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(n, n), d = img.data;
+      for (let i = 0; i < d.length; i += 4){
+        const g = (Math.random() - .5) * 9;
+        for (let k = 0; k < 3; k++) d[i+k] = m[k] + g + (Math.random() - .5) * 3;
+        d[i+3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      return cache[css] = `url(${c.toDataURL('image/jpeg', .9)})`;
+    }
+    const rgb = css => css.match(/[\d.]+/g).map(Number);
+    const luz = ([r,g,b]) => (.299*r + .587*g + .114*b) / 255;
+    const opaco = css => { const v = rgb(css); return v.length < 4 || v[3] >= .99; };
+    const tieneTexto = el => [...el.childNodes].some(t => t.nodeType === 3 && t.data.trim());
+
+    const raiz = document.documentElement.style;
+    raiz.setProperty('--tex-punto',    textura('rgb(185,178,166)'));
+    raiz.setProperty('--tex-punto-on', textura('rgb(85,80,74)'));
+
+    document.querySelectorAll('body, body *').forEach(el => {
+      if (el.closest('svg, .puntos') || /^(SCRIPT|STYLE|IMG|AUDIO|BR)$/.test(el.tagName)) return;
+      const cs = getComputedStyle(el);
+      const conFondo = cs.backgroundImage !== 'none' ||
+        (cs.backgroundColor !== 'transparent' && rgb(cs.backgroundColor)[3] !== 0);
+      if (cs.backgroundImage === 'none' && conFondo && opaco(cs.backgroundColor)){
+        el.style.setProperty('--tf', textura(cs.backgroundColor));
+        el.classList.add('tf');
+      }
+      if (!tieneTexto(el) || !opaco(cs.color) || luz(rgb(cs.color)) > .55) return;
+      let destino = el;
+      if (conFondo){   // el fondo ya ocupa background: el texto va en un span interno
+        destino = document.createElement('span');
+        destino.className = 'tx-envoltura';
+        while (el.firstChild) destino.appendChild(el.firstChild);
+        el.appendChild(destino);
+      }
+      destino.style.setProperty('--tx', textura(cs.color));
+      destino.classList.add('tx');
+    });
   })();
 </script>
 </body>
