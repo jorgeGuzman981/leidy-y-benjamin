@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- página solo en modo claro: evita que el modo oscuro forzado de Android
+     (Samsung Internet, Chrome) invierta la cinta, el botón dorado y demás colores -->
+<meta name="color-scheme" content="only light">
 
 <!-- Vista previa al compartir (WhatsApp, Facebook, etc.).
      WhatsApp NO ejecuta JavaScript: estos textos se editan acá a mano.
@@ -75,6 +78,7 @@ function ph(nombre){
 
 <style>
   :root{
+    color-scheme:only light;
     --papel:      #f2efe9;
     --papel-osc:  #eae5db;
     --carbon:     #3a3733;   /* secciones oscuras */
